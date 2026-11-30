@@ -1,0 +1,23 @@
+ZOMBOIDCTL | THIRD-PARTY DEPENDENCIES
+====================================
+ZomboidCTL is an independently developed administration utility.
+It is not an official Project Zomboid, The Indie Stone, Valve, Microsoft
+or Docker product. Names identify compatibility and dependencies only.
+
+The release calls existing tools; it does not bundle their executables,
+game content, Workshop mods, server files, keys, or API credentials.
+
+- Project Zomboid / Steam Workshop: install/access through their own
+  authorized distribution channels and follow their applicable terms.
+- pzmod: separate required dependency for Workshop import.
+  Upstream location identified in the importer:
+  https://github.com/kldzj/pzmod
+  No pzmod executable or source is bundled. Obtain it and its license
+  directly from upstream; configure its Steam API key separately.
+- Windows PowerShell, OpenSSH and Docker: prerequisites obtained and
+  operated separately under their respective terms.
+
+ZomboidCTL's original project files are licensed under MIT by
+StellarStandout (see LICENSE / LICENSE.txt). Third-party projects,
+game assets, brands and dependencies remain subject to their own terms.
+This license does not grant rights to redistribute third-party material.

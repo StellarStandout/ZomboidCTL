@@ -1,0 +1,68 @@
+ZOMBOIDCTL v0.7.6 | BETA RELEASE NOTES
+=======================================
+Maintainer: StellarStandout | MIT License
+Release candidate, not v1.0. Windows validation of v0.7.6 pending.
+
+Changes since v0.7.5
+- Public-facing documentation and privacy cleanup.
+- Add MIT license and separate third-party notices to runtime.
+- Advance launcher, reporting and versioned remote bundle to v0.7.6.
+- No transaction, detection or recovery algorithm changes.
+
+Features
+- Workshop import preview and confirmed live mod-list deployment.
+- Explicit variant selection; preserve existing IDs and reject map changes.
+- Duplicate Mod ID detection and client/server report comparison.
+- Platform metadata scanner (case-sensitive references, version bounds).
+- Bounded log collection, diagnostics, readiness checks and reports.
+- Guarded rollback of configuration mod lists, verified backup settings
+  and read-back verification of writes and emergency restoration.
+- Windows host-wide deployment lock plus per-root lock.
+- Setup/profile wizard, versioned remote modules and managed application
+  update/previous-release recovery.
+
+Changes since v0.7.4
+- Bound the application candidate validation process and stream draining.
+- Require successful exit AND completion marker before activation.
+- Four additional offline checks (83 total).
+- Reserved-variable cleanup and developer release-validation improvements.
+- No change to the guarded deployment/rollback transaction algorithms.
+
+Verified v0.7.5 and earlier development evidence
+- v0.7.5: 83/83 automated checks on the management client and on an
+  independent Windows workstation; exit code 0, completion marker present.
+- Static analyzer: 441 findings reviewed against prior release
+  (357 warnings, 84 information, 0 blocking); not a security audit.
+- Managed application update and previous-release round trip:
+  successful update verified; restoration in both directions reported
+  by owner. Five isolated update rejection/interruption checks passed.
+  Forced interruption at confirmation tested; mid-commit crash not tested.
+- Disposable Docker configuration rollback and recovery: both injected
+  read-back fault cases passed. Verified restore allowed restart;
+  uncertain restore left the fixture stopped.
+- Cross-account lock contention: local account and SSH account using
+  separate temporary work roots. Second acquisition was rejected, then
+  owner confirmed acquisition after release. Tested module is identical
+  in v0.7.4 and v0.7.5.
+- Real v0.7.5 remote environment PASS, Docker READY_FOR_TEST,
+  rollback PREVIEW; verified receipt shows no deployment or restart.
+- Prior v0.7.x live rollback and mod import were tested by the owner,
+  followed by successful gameplay. This is configuration-specific
+  evidence; the owner confirmed the current server is playable and stable.
+  This is not exhaustive soak, load or independent telemetry evidence.
+
+Known limitations and planned work
+- Independent full-world restoration has not been demonstrated.
+  Configuration rollback is not a save-game restore.
+- Application ZIP is unsigned; publisher identity must be established
+  separately. No comprehensive security audit completed.
+- No proof of compatibility with every mod, image or Build 42 version.
+- No support claim for Build 41, native Linux Docker hosts or multiple
+  active profiles. Old releases and external tools can bypass the lock.
+- Dedicated standalone world backup/restore, guided SSH key onboarding
+  and a refreshed graphical installer/uninstaller are future work.
+- Advisory world metadata/asset-directory warnings and unclassified log
+  errors can remain even when the readiness criteria pass.
+- The v0.7.6 package is a new release candidate. Prior v0.7.5 evidence
+  is retained separately; run the Windows gate and smoke tests before
+  publishing the new release. Do not assume earlier checks transfer.

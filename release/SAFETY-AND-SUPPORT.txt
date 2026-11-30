@@ -1,0 +1,60 @@
+ZOMBOIDCTL v0.7.6 | SAFETY AND SUPPORT
+=======================================
+Beta: use a disposable server first. Keep an independent verified world
+backup. A backup copied by CTL is checked for expected configuration
+settings; it is not a guarantee of world integrity or recoverability.
+Disconnect all players before any live write.
+
+The important distinctions
+- PASS in regression: tested code paths passed, not a live server test.
+- Environment PASS: dependencies/paths accessible in the selected scope.
+- READY_FOR_TEST: observed startup/healthy container/listening evidence;
+  only a real client join establishes multiplayer connectivity.
+- PREVIEW: proposed changes, no live configuration write.
+- APPLIED / ROLLED_BACK: confirmed configuration operation, not gameplay.
+- UNKNOWN / FAILED / INCOMPLETE: do not blindly retry a live operation,
+  even if SSH exited 0. Inspect the report, container state and backups.
+
+Do not run concurrent deployment tools or manually edit the INI/Docker
+container during a CTL operation. Upgrade all cooperating CTL writers.
+The shared host mutex coordinates modern CTL operations on one Windows
+host; external tools and incompatible older releases are not coordinated.
+If permission is denied or a deployment lock is abandoned, stop and
+inspect rather than bypassing the guard. A native timeout does not prove
+the Docker daemon stopped executing. An interrupted write may leave the
+server stopped or in an unknown state.
+
+After failure:
+1. Stop new writes; disconnect players and inspect actual Docker state.
+2. Locate the reported recovery backup; preserve it and the reports.
+3. Verify which configuration is present before starting the server.
+4. If recovery is unverified, do not start blindly. Restore from a
+   known-good independent backup with an appropriate isolated procedure.
+5. For a local application-only failure, use its previous-release recovery,
+   not game rollback. Do not manually delete the application pointer.
+
+Logs and privacy
+- Finite log capture can omit older entries (250,000-line cap; per-call
+  timeouts); a bounded history does not prove absence of all errors.
+- The scanner is static; missing assets, declared versions, XML errors
+  and unclassified log lines require interpretation. Readiness is not
+  a general security scan or guarantee of world health.
+- Operation JSON includes machine names, timestamps, target identifiers,
+  Workshop IDs and backup labels. Raw logs may contain IP addresses,
+  player names, paths, server settings and other sensitive data.
+- Never publicly share profiles, keys, credentials, raw INIs, server
+  backups, original logs or screenshots of private network information.
+
+When requesting support, provide the following, with private data removed:
+  CTL version and role, Windows/PowerShell version, game build,
+  Docker image (name and tag, no tokens), menu option, exact error text,
+  expected/actual behavior, whether server was stopped or running,
+  redacted relevant report and reproducibility on a disposable server.
+If a report is missing, report that explicitly. Do not manufacture PASS.
+Report potential vulnerabilities privately to the publisher; do not post
+credentials or exploit details publicly. Use the repository private
+vulnerability reporting feature once enabled; if unavailable, wait for
+the maintainer to designate a private contact. No external telemetry
+service is required
+by the included scripts; SSH/SCP and dependency tools have their own
+network behavior and terms.
