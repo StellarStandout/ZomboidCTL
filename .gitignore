@@ -1,0 +1,22 @@
+/dist/
+/build/
+profile.json
+settings.json
+active-release.json
+*.log
+*.zip
+*.ini
+Backups/
+Staging/
+ZomboidLogs/
+
+# Private data and developer artifacts
+*.pem
+*.key
+*.bak
+*.env
+.env*
+.ssh/
+*.bundle
+Reports/
+Logs/
