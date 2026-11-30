@@ -1,10 +1,18 @@
 # ZomboidCTL
 
+![ZomboidCTL — server administration, diagnostics, and mod management](assets/zomboidctl-banner.jpg)
+
 **Project Zomboid server administration, diagnostics and mod management**
 
 > **v0.7.6 public beta** — Windows PowerShell 5.1, existing Build 42 Linux container on a Windows Docker host. Not a stable v1.0 release. Do not use on your only copy of a world.
 
 Created and maintained by **StellarStandout**. ZomboidCTL is an independently developed, AI-assisted command-line utility. It was built iteratively with hands-on testing against Windows, SSH and Docker environments.
+
+## Quick links
+
+| [![Download public beta v0.7.6](assets/card-download.svg)](https://github.com/StellarStandout/ZomboidCTL/releases/tag/v0.7.6) | [![Getting started](assets/card-setup.svg)](docs/START-HERE.txt) | [![Validation evidence and limitations](assets/card-validation.svg)](docs/VALIDATION.md) |
+| :---: | :---: | :---: |
+| [Release assets](https://github.com/StellarStandout/ZomboidCTL/releases/tag/v0.7.6) | [Installation & setup](docs/START-HERE.txt) | [Test results & limitations](docs/VALIDATION.md) |
 
 ## What it does
 
