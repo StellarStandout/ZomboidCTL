@@ -1,6 +1,21 @@
 # Validation evidence and limits
 
-Assessment: November 29, 2026. v0.7.6 is a new public release candidate derived from tested v0.7.5. Runtime changes are restricted to version identifiers and packaged documentation/license notices. The deployment, rollback and diagnostic logic is unchanged. The following results are from v0.7.5 and earlier; v0.7.6 requires its own Windows validation and smoke check.
+Assessment: November 29, 2026. v0.7.6 is a public beta derived from tested v0.7.5. Runtime changes are restricted to version identifiers and packaged documentation/license notices. The deployment, rollback and diagnostic logic is unchanged.
+
+## v0.7.6 validation results
+
+| Check | Evidence |
+|---|---|
+| Windows developer gate | OFFLINE_VALIDATION_OK; 441 analyzer findings, 0 blocking under the project gate |
+| Managed regression | Two runs, 83/83 each, successful exit, completion marker, empty error output |
+| Remote environment | PASS; all 4 client and 6 server checks passed |
+| Readiness | READY_FOR_TEST; healthy running container, current-instance startup and listening markers observed; no missing-mod, animation XML, Workshop download, or checksum errors recognized |
+| Guarded rollback | PREVIEW completed; no live write or container action |
+| Gameplay | Owner confirmed actual post-update player join and expected server gameplay |
+
+Advisory and unclassified log findings remain. These checks are configuration-specific, not a comprehensive security audit or proof of exhaustive compatibility. The immutable portable ZIP retains its pre-validation documentation; this repository summary records the later results.
+
+## v0.7.5 and earlier development evidence
 
 | Check | Evidence |
 |---|---|
@@ -34,11 +49,11 @@ Optional `-AnalyzerReportPath` saves the CSV. The default release directory reso
 
 Do not alter names/targets or run against a live world, and do not run live CTL deployments concurrently with the Docker fixtures. Retained fixture reports may contain private paths. Review before sharing. Raw private development logs, images and backup data are not included.
 
-## v0.7.6 final pre-publication gate
+## v0.7.6 pre-publication gate
 
-1. On Windows PowerShell 5.1, run the developer release gate; retain results, review all findings and require zero blocking findings.
-2. Update an existing managed v0.7.5 installation using the official v0.7.6 candidate ZIP. Verify the profile and 83 passing regression checks.
-3. Install the versioned v0.7.6 remote module bundle; run environment, readiness and rollback preview without live configuration changes. Confirm actual player join.
-4. Before publication, enable a private vulnerability report channel and check the intended repository and release asset.
+- [x] Windows developer release gate: zero blocking findings.
+- [x] Managed regression: 83 passing checks.
+- [x] Versioned remote modules, environment, readiness, rollback preview and actual player join.
+- [ ] Verify publication settings, enable private vulnerability reporting, and check the intended repository and release asset.
 
 No repeat live deployment or fault injection is required solely for these packaging changes unless a new finding indicates a relevant problem. Prior recovery tests are not new v0.7.6 evidence.

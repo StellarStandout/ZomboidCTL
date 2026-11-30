@@ -1,7 +1,7 @@
 ZOMBOIDCTL v0.7.6 | BETA RELEASE NOTES
 =======================================
 Maintainer: StellarStandout | MIT License
-Release candidate, not v1.0. Windows validation of v0.7.6 pending.
+Public beta, not v1.0. Windows validation and final smoke checks passed.
 
 Changes since v0.7.5
 - Public-facing documentation and privacy cleanup.
@@ -27,6 +27,16 @@ Changes since v0.7.4
 - Four additional offline checks (83 total).
 - Reserved-variable cleanup and developer release-validation improvements.
 - No change to the guarded deployment/rollback transaction algorithms.
+
+Verified v0.7.6 release evidence
+- Windows offline gate: OFFLINE_VALIDATION_OK; 441 analyzer findings,
+  0 blocking under the project gate. Not a comprehensive security audit.
+- Managed installation: two regression runs, 83/83 each, exit 0,
+  completion marker present, empty error output.
+- Remote environment PASS, readiness READY_FOR_TEST, and guarded
+  rollback PREVIEW; no live mod-configuration change or restart.
+- Actual player join and expected gameplay confirmed by the owner.
+- This evidence is limited to the tested Windows/SSH/Docker configuration.
 
 Verified v0.7.5 and earlier development evidence
 - v0.7.5: 83/83 automated checks on the management client and on an
@@ -63,6 +73,7 @@ Known limitations and planned work
   and a refreshed graphical installer/uninstaller are future work.
 - Advisory world metadata/asset-directory warnings and unclassified log
   errors can remain even when the readiness criteria pass.
-- The v0.7.6 package is a new release candidate. Prior v0.7.5 evidence
-  is retained separately; run the Windows gate and smoke tests before
-  publishing the new release. Do not assume earlier checks transfer.
+- The tested portable v0.7.6 ZIP is unchanged. Its packaged documentation
+  was written before final validation; the repository validation summary
+  and release notes record the subsequent results. Prior v0.7.5 recovery
+  and update-failure tests are retained as prior-version evidence.

@@ -1,4 +1,4 @@
-ZOMBOIDCTL v0.7.6 | PUBLIC BETA RELEASE CANDIDATE
+ZOMBOIDCTL v0.7.6 | PUBLIC BETA
 ========================================
 Created and maintained by StellarStandout. Licensed under MIT.
 A command-line administration and diagnostics utility for existing
@@ -55,11 +55,12 @@ Existing managed installation:
 - Type INSTALL. Wait for activation and relaunch.
 - The active application release changes, not the live game server.
 - Same-version installs and downgrades are intentionally rejected.
-- An existing v0.7.5 installation may update to v0.7.6 after validation.
+- An existing v0.7.5 installation may update to v0.7.6.
 
 v0.7.6 is the public packaging successor to v0.7.5. No deployment
-logic changed. Windows validation of the new package is pending;
-review the release status before using it on a live server.
+logic changed. Windows offline validation, managed regression, remote
+smoke checks, and actual player join passed in the tested configuration.
+Review the validation scope before using it on a live server.
 
 3. Configure your own server
 ----------------------------

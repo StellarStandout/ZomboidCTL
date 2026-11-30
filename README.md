@@ -2,7 +2,7 @@
 
 **Project Zomboid server administration, diagnostics and mod management**
 
-> **v0.7.6 public beta candidate** — Windows PowerShell 5.1, existing Build 42 Linux container on a Windows Docker host. Not a stable v1.0 release. Do not use on your only copy of a world.
+> **v0.7.6 public beta** — Windows PowerShell 5.1, existing Build 42 Linux container on a Windows Docker host. Not a stable v1.0 release. Do not use on your only copy of a world.
 
 Created and maintained by **StellarStandout**. ZomboidCTL is an independently developed, AI-assisted command-line utility. It was built iteratively with hands-on testing against Windows, SSH and Docker environments.
 
@@ -18,7 +18,7 @@ Created and maintained by **StellarStandout**. ZomboidCTL is an independently de
 
 ## Getting started
 
-See [installation and configuration](docs/START-HERE.txt), [release notes](docs/RELEASE-NOTES.txt) and [safety and support](docs/SAFETY-AND-SUPPORT.txt). Download the official flat portable release asset after publication. A GitHub-generated source archive is not the portable updater ZIP. The v0.7.6 package is a documentation/privacy and licensing successor to v0.7.5; final Windows validation is pending.
+See [installation and configuration](docs/START-HERE.txt), [release notes](docs/RELEASE-NOTES.txt) and [safety and support](docs/SAFETY-AND-SUPPORT.txt). Download the official flat portable release asset after publication. A GitHub-generated source archive is not the portable updater ZIP. The v0.7.6 package is a documentation/privacy and licensing successor to v0.7.5; Windows offline validation, managed regression checks, remote smoke checks and owner-confirmed gameplay passed. See [validation evidence and limits](docs/VALIDATION.md) for the tested scope.
 
 Prerequisites: Windows PowerShell 5.1; a configured Build 42 Docker server (tested on 42.22.2); OpenSSH for remote use; Docker access; pzmod for imports; independent, verified world backups.
 
@@ -36,7 +36,7 @@ Run the offline gate from Windows PowerShell 5.1 with PSScriptAnalyzer installed
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tools\Test-Release.ps1
 ```
 
-Expect 83 checks and `OFFLINE_VALIDATION_OK`; this is the expected gate, not a claim that v0.7.6 has already passed. The published runtime itself must match the verified manifest. Build scripts generate a new package in `dist/`; do not publish different bytes under an existing release label.
+The v0.7.6 Windows gate passed with 83 regression checks and `OFFLINE_VALIDATION_OK`; static analysis returned 441 findings, none blocking under the project gate. This is not a comprehensive security audit. The published runtime itself must match the verified manifest. Build scripts generate a new package in `dist/`; do not publish different bytes under an existing release label.
 
 Read [validation scope](docs/VALIDATION.md) before running disposable Docker or updater fixtures. Never deliberately inject faults into a live world.
 

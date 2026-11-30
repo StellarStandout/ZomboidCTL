@@ -1,6 +1,6 @@
 # Security
 
-This project is a public beta candidate; v0.7.6 is unsigned and has not undergone a comprehensive security audit.
+This project is a public beta; v0.7.6 is unsigned and has not undergone a comprehensive security audit.
 
 Please report suspected vulnerabilities privately rather than through a public issue containing exploit details. Use the repository's private vulnerability reporting option when enabled. The maintainer, StellarStandout, will enable a private reporting route before public posting.
 
